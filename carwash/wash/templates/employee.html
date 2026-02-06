@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card p-4 shadow">
+        <h3>Employee Panel</h3>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <select name="vehicle" class="form-select mb-3" required>
+                <option value="">Select Vehicle</option>
+                <option value="Bike">Bike (₹150)</option>
+                <option value="Car">Car (₹400)</option>
+            </select>
+
+            <button class="btn btn-success w-100">Add Vehicle</button>
+        </form>
+
+        <a href="/logout/" class="btn btn-danger mt-3 w-100">Logout</a>
+    </div>
+</div>
+
+</body>
+</html>
